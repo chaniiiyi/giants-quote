@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>거인들의 냉정한 한 줄 — 현실 조언 아카이브 & 한 줄 게시판</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            surface: '#131316',
+            card: '#18181c',
+            borderline: '#26262c',
+            accent: '#f59e0b', // muted amber/gold
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #0a0a0c;
+      color: #f4f4f5;
+    }
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Subtle card hover elevation */
+    .quote-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .quote-card:hover {
+      border-color: #3f3f46;
+      background-color: #1c1c21;
+    }
+    /* Toast animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: fadeUp 0.22s ease forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-obsidian text-zinc-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-borderline">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 font-bold text-sm">
+          “ ”
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">거인들의 냉정한 한 줄</h1>
+        </div>
+      </div>
+
+      <a href="#community"
+         class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 active:scale-95 transition">
+        <span>한 줄 게시판</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-8">
+
+    <!-- Hero Intro -->
+    <section class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        REALITY ARCHIVE · MVP PROTOTYPE
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+        듣기 좋은 위로 말고,<br class="sm:hidden" />
+        <span class="text-amber-400">진짜 결과 낸 사람들</span>의 현실 조언
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+        오글거리는 명언은 뺐습니다. 돈·사업·멘탈·인간관계에서 실제로 판을 바꾼 거인들의 가장 냉정한 문장과 관련 영상, 그리고 익명으로 팩폭과 고민을 나누는 공간입니다.
+      </p>
+    </section>
+
+    <!-- Category Filter Tabs (Horizontal Scrollable on Mobile) -->
+    <section aria-label="카테고리 필터" class="sticky top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-obsidian/90 backdrop-blur-sm">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Quote Cards Grid -->
+    <section aria-label="명언 목록">
+      <div id="quotesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Subtle Monetization / Affiliate Banner Slot -->
+    <section aria-label="광고 영역" class="pt-4">
+      <div class="rounded-2xl border border-dashed border-zinc-700/80 bg-zinc-900/50 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
+            <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">AD</span>
+            <span>ADVERTISEMENT · 애드센스 / 추천 도서 제휴 영역</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-zinc-200">
+            트래픽이 붙었을 때 구글 애드센스 배너 또는 쿠팡파트너스(거인들의 도서) 링크가 들어갈 자리입니다.
+          </p>
+          <p class="text-xs text-zinc-500">
+            콘텐츠 흐름을 해치지 않는 1줄 네이티브 배너 형태로 클릭률(CTR)과 체류 시간을 동시에 잡는 구조입니다.
+          </p>
+        </div>
+        <button type="button" onclick="showToast('수익화 배너 미리보기 영역입니다. 추후 애드센스/제휴 코드로 교체됩니다.')"
+                class="shrink-0 w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">
+          배너 영역 안내
+        </button>
+      </div>
+    </section>
+
+    <!-- Anonymous Community Board -->
+    <section id="community" class="pt-6 space-y-6 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderline pb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">오늘의 한 줄 · 팩폭 게시판</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+            로그인 없이 바로 작성 가능합니다. 지금 가장 뼈 맞았던 말이나 현실 고민을 가볍게 남겨보세요.
+          </p>
+        </div>
+        <span id="postCountBadge" class="inline-flex self-start sm:self-auto px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-400">
+          총 0개
+        </span>
+      </div>
+
+      <!-- Post Form -->
+      <form id="communityForm" class="rounded-2xl bg-card border border-borderline p-4 sm:p-5 space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="postCategory" class="sr-only">카테고리</label>
+            <select id="postCategory"
+                    class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/70 transition">
+              <option value="돈·투자">돈·투자</option>
+              <option value="사업·집념">사업·집념</option>
+              <option value="멘탈·현실팩폭">멘탈·현실팩폭</option>
+              <option value="인간관계">인간관계</option>
+              <option value="잡담">잡담</option>
+            </select>
+          </div>
+          <div>
+            <label for="postNickname" class="sr-only">닉네임</label>
+            <input id="postNickname" type="text" maxlength="16" placeholder="닉네임 (미입력 시 '익명')"
+                   class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/70 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="postMessage" class="sr-only">내용</label>
+          <textarea id="postMessage" rows="3" maxlength="300" required
+                    placeholder="지금 가장 뼈 맞았던 말이나 현실 고민 한 줄..."
+                    class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/70 transition resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs text-zinc-500">※ 브라우저 로컬 저장소(localStorage)에 즉시 반영됩니다.</span>
+          <button type="submit"
+                  class="shrink-0 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-bold text-sm transition">
+            올리기
+          </button>
+        </div>
+      </form>
+
+      <!-- Community Posts Feed -->
+      <div id="postsFeed" class="space-y-3">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderline bg-surface/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500">
+      <div>
+        <p class="text-zinc-300 font-semibold">거인들의 냉정한 한 줄</p>
+        <p class="mt-1">서버비 0원으로 제작된 단일 HTML MVP 프로토타입입니다.</p>
+      </div>
+      <p>© 2026 거인들의 냉정한 한 줄. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-950 text-xs sm:text-sm font-semibold shadow-2xl whitespace-nowrap">
+    복사되었습니다.
+  </div>
+
+  <script>
+    // ==============================
+    // 1. 초기 데이터 (명언 아카이브)
+    // ==============================
+    const CATEGORIES = ['전체', '돈·투자', '사업·집념', '멘탈·현실팩폭', '인간관계'];
+
+    const QUOTES_DATA = [
+      {
+        id: 'q1',
+        category: '사업·집념',
+        author: '일론 머스크',
+        role: 'Tesla · SpaceX CEO',
+        quote: '“어떤 일이 충분히 중요하다면, 확률이 당신에게 불리하더라도 그냥 해야 한다.”',
+        interpretation: '될 것 같은 안전한 길만 고르면 평생 남의 하청이나 구경꾼으로 끝난다.',
+        youtubeQuery: '일론 머스크 동기부여 집념 연설',
+        defaultLikes: 142
+      },
+      {
+        id: 'q2',
+        category: '돈·투자',
+        author: '워렌 버핏',
+        role: 'Berkshire Hathaway 회장',
+        quote: '“잠자는 동안에도 돈이 들어오는 구조를 만들지 못하면, 당신은 죽을 때까지 일해야 한다.”',
+        interpretation: '몸으로 시간 팔아 버는 돈은 월급날까지만 유효하다. 복제되는 자산과 구조를 깔아라.',
+        youtubeQuery: '워렌 버핏 복리 자산 투자 조언',
+        defaultLikes: 198
+      },
+      {
+        id: 'q3',
+        category: '돈·투자',
+        author: '앙드레 코스톨라니',
+        role: '유럽의 전설적 투자자',
+        quote: '“투자 수익은 고통의 대가로 받는 보상이다. 먼저 고통이 오고, 그다음에 돈이 온다.”',
+        interpretation: '남들 다 웃으면서 살 때 같이 들어가면, 설거지 담당은 언제나 당신 몫이다.',
+        youtubeQuery: '앙드레 코스톨라니 돈 뜨겁게 사랑하고 차갑게 다루어라',
+        defaultLikes: 95
+      },
+      {
+        id: 'q4',
+        category: '돈·투자',
+        author: '찰리 멍거',
+        role: 'Berkshire Hathaway 부회장',
+        quote: '“큰돈은 사고파는 데서 나오는 게 아니라, 기다리는 데서 나온다.”',
+        interpretation: '매일 차트 보며 단타 칠 시간에 본업 현금흐름을 키우고 좋은 자산을 오래 들고 있어라.',
+        youtubeQuery: '찰리 멍거 명언 기다림 투자',
+        defaultLikes: 117
+      },
+      {
+        id: 'q5',
+        category: '사업·집념',
+        author: '스티브 잡스',
+        role: 'Apple 공동 창업자',
+        quote: '“집중이란 ‘예’라고 말하는 것이 아니라, 훌륭하지만 불필요한 수백 가지 아이디어에 ‘아니오’라고 말하는 것이다.”',
+        interpretation: '이것도 저것도 다 건드리는 사람은 결국 단 하나의 결과물도 세상에 못 내놓는다.',
+        youtubeQuery: '스티브 잡스 집중력 철학 연설',
+        defaultLikes: 134
+      },
+      {
+        id: 'q6',
+        category: '멘탈·현실팩폭',
+        author: '나발 라비칸트',
+        role: 'AngelList 공동 창업자',
+        quote: '“남들의 인정에 중독되면, 당신은 평생 남들이 정해준 게임의 노예로 산다.”',
+        interpretation: '체면 차리고 눈치 보는 비용이 인생에서 가장 비싼 세금이다.',
+        youtubeQuery: '나발 라비칸트 부의 추월차선 명언',
+        defaultLikes: 163
+      },
+      {
+        id: 'q7',
+        category: '사업·집념',
+        author: '제프 베이조스',
+        role: 'Amazon 창업자',
+        quote: '“스트레스는 할 수 있는 일이 있는데 아무것도 안 할 때 생긴다.”',
+        interpretation: '머릿속으로 100번 시뮬레이션 돌려봐야 답 안 나온다. 오늘 당장 엉성한 프로토타입 하나 올려라.',
+        youtubeQuery: '제프 베이조스 스트레스 행동 원칙',
+        defaultLikes: 88
+      },
+      {
+        id: 'q8',
+        category: '인간관계',
+        author: '아르투어 쇼펜하우어',
+        role: '독일 철학자',
+        quote: '“인간은 혼자 있을 때만 온전히 자기 자신이 될 수 있다. 고독을 사랑하지 않는 자는 자유도 사랑하지 않는다.”',
+        interpretation: '외로워서 만나는 쓸데없는 모임이 당신의 시간과 통장을 동시에 갉아먹는다.',
+        youtubeQuery: '쇼펜하우어 인간관계 고독 조언',
+        defaultLikes: 121
+      },
+      {
+        id: 'q9',
+        category: '멘탈·현실팩폭',
+        author: '마르쿠스 아우렐리우스',
+        role: '로마 황제 · 스토아 철학자',
+        quote: '“당신이 통제할 수 있는 건 오직 당신의 생각과 행동뿐이다. 나머지에 감정을 낭비하지 마라.”',
+        interpretation: '시장 폭락이나 남의 말에 화내봐야 바뀌는 건 없다. 내가 고칠 수 있는 버튼 하나만 눌러라.',
+        youtubeQuery: '마르쿠스 아우렐리우스 명상록 요약',
+        defaultLikes: 109
+      }
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'p1',
+        category: '사업·집념',
+        nickname: '새벽러너',
+        timeText: '12분 전',
+        message: '결국 완벽주의가 제일 큰 적이었음. 허접해도 일단 세상에 던지고 욕먹으면서 고치는 게 맞는 듯.',
+        likes: 18
+      },
+      {
+        id: 'p2',
+        category: '돈·투자',
+        nickname: '익명',
+        timeText: '45분 전',
+        message: '찰리 멍거 말 맞다. 괜히 조급해서 사고팔다 수수료랑 멘탈만 다 갈림. 월 현금흐름부터 단단하게 만드는 중.',
+        likes: 24
+      },
+      {
+        id: 'p3',
+        category: '인간관계',
+        nickname: '대구직딩',
+        timeText: '2시간 전',
+        message: '만나고 오면 기 빨리는 모임 3개 정리했더니 주말 시간이 두 배로 늘어남. 진작 정리할 걸.',
+        likes: 31
+      },
+      {
+        id: 'p4',
+        category: '멘탈·현실팩폭',
+        nickname: '1인개발꿈나무',
+        timeText: '3시간 전',
+        message: '누구한테 잘 보이려고 사는 거 말고 내가 납득할 수 있는 결과물 하나는 꼭 완성해서 배포해보고 싶다.',
+        likes: 15
+      }
+    ];
+
+    // ==============================
+    // 2. 로컬스토리지 상태 관리
+    // ==============================
+    const STORAGE_KEYS = {
+      quoteLikes: 'giants_quote_likes_v1',
+      quoteLikedIds: 'giants_quote_liked_ids_v1',
+      posts: 'giants_community_posts_v1',
+      postLikedIds: 'giants_post_liked_ids_v1'
+    };
+
+    function safeParse(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota errors in sandboxed iframes
+      }
+    }
+
+    let currentCategory = '전체';
+    let quoteLikes = safeParse(STORAGE_KEYS.quoteLikes, {});
+    let quoteLikedIds = safeParse(STORAGE_KEYS.quoteLikedIds, []);
+    let communityPosts = safeParse(STORAGE_KEYS.posts, DEFAULT_POSTS);
+    let postLikedIds = safeParse(STORAGE_KEYS.postLikedIds, []);
+
+    // Initialize default quote like counts if absent
+    QUOTES_DATA.forEach(q => {
+      if (typeof quoteLikes[q.id] !== 'number') {
+        quoteLikes[q.id] = q.defaultLikes;
+      }
+    });
+
+    // ==============================
+    // 3. 유틸리티 함수 (복사 & 토스트)
+    // ==============================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden', 'toast-show');
+      // Force reflow to restart animation
+      void toast.offsetWidth;
+      toast.classList.add('toast-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('명언이 클립보드에 복사되었습니다.');
+      } catch (err) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCategoryBadgeStyle(cat) {
+      const map = {
+        '돈·투자': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25',
+        '사업·집념': 'bg-amber-500/10 text-amber-400 border-amber-500/25',
+        '멘탈·현실팩폭': 'bg-rose-500/10 text-rose-400 border-rose-500/25',
+        '인간관계': 'bg-sky-500/10 text-sky-400 border-sky-500/25',
+        '잡담': 'bg-zinc-500/10 text-zinc-300 border-zinc-500/25'
+      };
+      return map[cat] || 'bg-zinc-800 text-zinc-300 border-zinc-700';
+    }
+
+    // ==============================
+    // 4. 렌더링: 카테고리 탭
+    // ==============================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === currentCategory;
+        const baseClasses = 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition active:scale-95';
+        const stateClasses = isActive
+          ? 'bg-amber-500 text-zinc-950 border-amber-400 shadow-lg shadow-amber-500/10'
+          : 'bg-zinc-900/90 text-zinc-400 border-zinc-800 hover:text-zinc-100 hover:border-zinc-700';
+        return `<button type="button" data-cat="${cat}" class="${baseClasses} ${stateClasses}">${cat}</button>`;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderQuotes();
+        });
+      });
+    }
+
+    // ==============================
+    // 5. 렌더링: 명언 카드
+    // ==============================
+    function renderQuotes() {
+      const grid = document.getElementById('quotesGrid');
+      const filtered = currentCategory === '전체'
+        ? QUOTES_DATA
+        : QUOTES_DATA.filter(q => q.category === currentCategory);
+
+      grid.innerHTML = filtered.map(q => {
+        const isLiked = quoteLikedIds.includes(q.id);
+        const likeCount = quoteLikes[q.id] ?? q.defaultLikes;
+        const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(q.youtubeQuery)}`;
+        const badgeStyle = getCategoryBadgeStyle(q.category);
+
+        return `
+          <article class="quote-card flex flex-col justify-between rounded-2xl bg-card border border-borderline p-5 sm:p-6 gap-5">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">
+                      ${q.category}
+                    </span>
+                  </div>
+                  <div class="mt-2.5">
+                    <p class="text-sm font-bold text-white">${q.author}</p>
+                    <p class="text-[11px] text-zinc-500">${q.role}</p>
+                  </div>
+                </div>
+              </div>
+
+              <blockquote class="text-lg sm:text-[19px] font-bold text-zinc-100 leading-snug tracking-tight">
+                ${q.quote}
+              </blockquote>
+
+              <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 px-3.5 py-3">
+                <p class="text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
+                  <span class="font-bold text-amber-400 mr-1.5">1줄 해석:</span>${q.interpretation}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-zinc-800/70">
+              <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-red-500/15 border border-zinc-800 hover:border-red-500/40 text-xs font-semibold text-zinc-200 hover:text-red-300 transition">
+                <svg class="w-4 h-4 text-red-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a2.997 2.997 0 00-2.11-2.12C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.388.521a2.997 2.997 0 00-2.11 2.12C0 8.07 0 12 0 12s0 3.93.502 5.814a2.997 2.997 0 002.11 2.12c1.883.521 9.388.521 9.388.521s7.505 0 9.388-.521a2.997 2.997 0 002.11-2.12C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>관련 유튜브 보기</span>
+              </a>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-like-id="${q.id}"
+                        class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border text-xs font-semibold transition active:scale-95 ${
+                          isLiked
+                            ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                            : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                        }">
+                  <span>내 얘기 같음</span>
+                  <span class="tabular-nums font-bold">${likeCount}</span>
+                </button>
+
+                <button type="button" data-copy-id="${q.id}" aria-label="명언 복사"
+                        class="inline-flex items-center justify-center px-2.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition active:scale-95">
+                  복사
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach Like Handlers
+      grid.querySelectorAll('[data-like-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.likeId;
+          const idx = quoteLikedIds.indexOf(id);
+          if (idx === -1) {
+            quoteLikedIds.push(id);
+            quoteLikes[id] = (quoteLikes[id] || 0) + 1;
+          } else {
+            quoteLikedIds.splice(idx, 1);
+            quoteLikes[id] = Math.max(0, (quoteLikes[id] || 1) - 1);
+          }
+          safeSave(STORAGE_KEYS.quoteLikedIds, quoteLikedIds);
+          safeSave(STORAGE_KEYS.quoteLikes, quoteLikes);
+          renderQuotes();
+        });
+      });
+
+      // Attach Copy Handlers
+      grid.querySelectorAll('[data-copy-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = QUOTES_DATA.find(item => item.id === btn.dataset.copyId);
+          if (q) {
+            copyText(`${q.quote} — ${q.author}`);
+          }
+        });
+      });
+    }
+
+    // ==============================
+    // 6. 렌더링: 익명 한 줄 게시판
+    // ==============================
+    function renderPosts() {
+      const feed = document.getElementById('postsFeed');
+      const countBadge = document.getElementById('postCountBadge');
+      countBadge.textContent = `총 ${communityPosts.length}개`;
+
+      feed.innerHTML = communityPosts.map(post => {
+        const isLiked = postLikedIds.includes(post.id);
+        const badgeStyle = getCategoryBadgeStyle(post.category);
+
+        return `
+          <div class="rounded-2xl bg-card border border-borderline p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${badgeStyle}">
+                  ${escapeHtml(post.category)}
+                </span>
+                <span class="text-xs font-bold text-zinc-200 truncate">${escapeHtml(post.nickname)}</span>
+                <span class="text-[11px] text-zinc-500 shrink-0">${escapeHtml(post.timeText)}</span>
+              </div>
+              <button type="button" data-post-like="${post.id}"
+                      class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-semibold transition active:scale-95 ${
+                        isLiked
+                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                          : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                      }">
+                <span>공감</span>
+                <span class="tabular-nums font-bold">${post.likes}</span>
+              </button>
+            </div>
+            <p class="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(post.message)}</p>
+          </div>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('[data-post-like]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.postLike;
+          const post = communityPosts.find(p => p.id === id);
+          if (!post) return;
+
+          const idx = postLikedIds.indexOf(id);
+          if (idx === -1) {
+            postLikedIds.push(id);
+            post.likes += 1;
+          } else {
+            postLikedIds.splice(idx, 1);
+            post.likes = Math.max(0, post.likes - 1);
+          }
+          safeSave(STORAGE_KEYS.postLikedIds, postLikedIds);
+          safeSave(STORAGE_KEYS.posts, communityPosts);
+          renderPosts();
+        });
+      });
+    }
+
+    // Handle Community Form Submission
+    document.getElementById('communityForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const cat = document.getElementById('postCategory').value;
+      const nickRaw = document.getElementById('postNickname').value.trim();
+      const msgRaw = document.getElementById('postMessage').value.trim();
+
+      if (!msgRaw) return;
+
+      const newPost = {
+        id: 'p_' + Date.now(),
+        category: cat,
+        nickname: nickRaw || '익명',
+        timeText: '방금 전',
+        message: msgRaw,
+        likes: 0
+      };
+
+      communityPosts.unshift(newPost);
+      safeSave(STORAGE_KEYS.posts, communityPosts);
+      document.getElementById('postMessage').value = '';
+      renderPosts();
+      showToast('게시판에 한 줄이 등록되었습니다.');
+    });
+
+    // Initial Render
+    renderCategoryTabs();
+    renderQuotes();
+    renderPosts();
+  </script>
+</body>
+</html>
