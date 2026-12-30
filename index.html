@@ -294,5 +294,29 @@ async function likePost(id, currentLikes) {
     renderQuotes();
     loadPosts();
   </script>
+
+  <div style="text-align:center; margin:20px 0 12px; font-size:12px; opacity:0.75;">
+    <span id="visit-count">방문 집계 중...</span>
+  </div>
+  <script data-goatcounter="https://giants-quote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (async function () {
+      const el = document.getElementById("visit-count");
+      if (!el) return;
+      const paths = [encodeURIComponent(location.pathname || "/"), "TOTAL"];
+      for (const p of paths) {
+        try {
+          const res = await fetch(`https://giants-quote.goatcounter.com/counter/${p}.json`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.count) {
+            el.textContent = `방문 ${data.count}`;
+            return;
+          }
+        } catch (_) {}
+      }
+      el.textContent = "";
+    })();
+  </script>
 </body>
 </html>
