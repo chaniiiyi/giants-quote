@@ -1,656 +1,641 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>거인들의 냉정한 한 줄 — 현실 조언 아카이브 & 한 줄 게시판</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard Font -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#0a0a0c',
-            surface: '#131316',
-            card: '#18181c',
-            borderline: '#26262c',
-            accent: '#f59e0b', // muted amber/gold
-          }
-        }
-      }
-    };
-  </script>
+  <title>거인들의 냉정한 한 줄</title>
   <style>
-    html {
-      scroll-behavior: smooth;
-      background-color: #0a0a0c;
-      color: #f4f4f5;
+    :root {
+      --bg: #0c0d10;
+      --card: #15171c;
+      --card-hover: #1b1e25;
+      --border: #242832;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --green: #10b981;
     }
-    /* Hide scrollbar for horizontal category pills on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+      padding-bottom: 90px; /* 하단 고정 배너 공간 */
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    a { color: inherit; text-decoration: none; }
+
+    /* 상단 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    /* Subtle card hover elevation */
-    .quote-card {
-      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .quote-card:hover {
-      border-color: #3f3f46;
-      background-color: #1c1c21;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
     }
-    /* Toast animation */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translate(-50%, 10px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 900;
     }
-    .toast-show {
-      animation: fadeUp 0.22s ease forwards;
+    .btn-top {
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 24px;
+    }
+
+    /* 히어로 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #14161b;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--accent); }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    /* 카테고리 탭 */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      background: #14161b;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* 명언 카드 그리드 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+    .tag-money { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .tag-biz { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+    .tag-mental { background: rgba(239, 68, 68, 0.14); color: #f87171; }
+    .tag-rel { background: rgba(96, 165, 250, 0.14); color: #60a5fa; }
+
+    .author { font-weight: 800; font-size: 16px; }
+    .role { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+    .quote {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .explain {
+      background: #101216;
+      border: 1px solid #20242d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+    .explain b { color: var(--accent); }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      background: #1f232b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-sm:hover { background: #282d37; }
+    .btn-yt { color: #f87171; }
+
+    /* 실시간 익명 게시판 */
+    .board-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .board-title {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .board-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    select, input, textarea {
+      background: #0e1014;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    select { min-width: 120px; }
+    input[type="text"] { flex: 1; min-width: 140px; }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+    }
+    .btn-submit {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .post-item {
+      background: #101216;
+      border: 1px solid #20242d;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .post-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .post-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .post-nick { font-weight: 700; color: #e5e7eb; }
+    .post-msg {
+      font-size: 14px;
+      color: #f3f4f6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+    .post-like {
+      background: #1b1e25;
+      color: #d1d5db;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .post-like:hover { border-color: var(--accent); color: var(--accent); }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 14px;
+    }
+
+    /* 하단 고정 배너 자리 (수익화 앵커) */
+    .sticky-ad {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111318;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 60;
+    }
+    .sticky-ad-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .ad-badge {
+      font-size: 10px;
+      font-weight: 800;
+      background: #27272a;
+      color: #d4d4d8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    .ad-btn {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
   </style>
 </head>
-<body class="font-sans antialiased bg-obsidian text-zinc-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body>
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-borderline">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 font-bold text-sm">
-          “ ”
-        </div>
-        <div class="truncate">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">거인들의 냉정한 한 줄</h1>
-        </div>
-      </div>
-
-      <a href="#community"
-         class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-500 text-zinc-950 hover:bg-amber-400 active:scale-95 transition">
-        <span>한 줄 게시판</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-        </svg>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">“”</div>
+        <span>거인들의 냉정한 한 줄</span>
       </a>
+      <button class="btn-top" onclick="document.getElementById('board').scrollIntoView({behavior:'smooth'})">
+        한 줄 게시판 ↓
+      </button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-8">
+  <main>
+    <div class="badge"><span class="dot"></span> REALITY ARCHIVE · LIVE COMMUNITY</div>
+    <h1>듣기 좋은 위로 말고, <span>진짜 결과 낸 사람들</span>의 현실 조언</h1>
+    <p class="subtitle">
+      오글거리는 명언은 뺐습니다. 돈·사업·멘탈·인간관계에서 실제로 판을 바꾼 거인들의 가장 냉정한 문장과 관련 영상, 그리고 익명으로 팩폭과 고민을 나누는 실시간 공간입니다.
+    </p>
 
-    <!-- Hero Intro -->
-    <section class="space-y-3">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        REALITY ARCHIVE · MVP PROTOTYPE
-      </div>
-      <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-        듣기 좋은 위로 말고,<br class="sm:hidden" />
-        <span class="text-amber-400">진짜 결과 낸 사람들</span>의 현실 조언
-      </h2>
-      <p class="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
-        오글거리는 명언은 뺐습니다. 돈·사업·멘탈·인간관계에서 실제로 판을 바꾼 거인들의 가장 냉정한 문장과 관련 영상, 그리고 익명으로 팩폭과 고민을 나누는 공간입니다.
-      </p>
-    </section>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="전체">전체</button>
+      <button class="tab" data-cat="돈·투자">돈·투자</button>
+      <button class="tab" data-cat="사업·집념">사업·집념</button>
+      <button class="tab" data-cat="멘탈·현실팩폭">멘탈·현실팩폭</button>
+      <button class="tab" data-cat="인간관계">인간관계</button>
+    </div>
 
-    <!-- Category Filter Tabs (Horizontal Scrollable on Mobile) -->
-    <section aria-label="카테고리 필터" class="sticky top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-obsidian/90 backdrop-blur-sm">
-      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <!-- Populated via JS -->
-      </div>
-    </section>
+    <div class="grid" id="quoteGrid"></div>
 
-    <!-- Quote Cards Grid -->
-    <section aria-label="명언 목록">
-      <div id="quotesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Populated via JS -->
-      </div>
-    </section>
-
-    <!-- Subtle Monetization / Affiliate Banner Slot -->
-    <section aria-label="광고 영역" class="pt-4">
-      <div class="rounded-2xl border border-dashed border-zinc-700/80 bg-zinc-900/50 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase text-zinc-500">
-            <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">AD</span>
-            <span>ADVERTISEMENT · 애드센스 / 추천 도서 제휴 영역</span>
-          </div>
-          <p class="text-sm sm:text-base font-semibold text-zinc-200">
-            트래픽이 붙었을 때 구글 애드센스 배너 또는 쿠팡파트너스(거인들의 도서) 링크가 들어갈 자리입니다.
-          </p>
-          <p class="text-xs text-zinc-500">
-            콘텐츠 흐름을 해치지 않는 1줄 네이티브 배너 형태로 클릭률(CTR)과 체류 시간을 동시에 잡는 구조입니다.
-          </p>
+    <!-- 실시간 익명 게시판 -->
+    <section class="board-section" id="board">
+      <div class="board-header">
+        <div class="board-title">
+          익명 한 줄 게시판 <span class="live-pill">LIVE DB 연결됨</span>
         </div>
-        <button type="button" onclick="showToast('수익화 배너 미리보기 영역입니다. 추후 애드센스/제휴 코드로 교체됩니다.')"
-                class="shrink-0 w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">
-          배너 영역 안내
-        </button>
-      </div>
-    </section>
-
-    <!-- Anonymous Community Board -->
-    <section id="community" class="pt-6 space-y-6 scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderline pb-4">
-        <div>
-          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">오늘의 한 줄 · 팩폭 게시판</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-            로그인 없이 바로 작성 가능합니다. 지금 가장 뼈 맞았던 말이나 현실 고민을 가볍게 남겨보세요.
-          </p>
-        </div>
-        <span id="postCountBadge" class="inline-flex self-start sm:self-auto px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-400">
-          총 0개
-        </span>
+        <button class="btn-sm" onclick="loadPosts()">새로고침</button>
       </div>
 
-      <!-- Post Form -->
-      <form id="communityForm" class="rounded-2xl bg-card border border-borderline p-4 sm:p-5 space-y-3.5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="postCategory" class="sr-only">카테고리</label>
-            <select id="postCategory"
-                    class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500/70 transition">
-              <option value="돈·투자">돈·투자</option>
-              <option value="사업·집념">사업·집념</option>
-              <option value="멘탈·현실팩폭">멘탈·현실팩폭</option>
-              <option value="인간관계">인간관계</option>
-              <option value="잡담">잡담</option>
-            </select>
-          </div>
-          <div>
-            <label for="postNickname" class="sr-only">닉네임</label>
-            <input id="postNickname" type="text" maxlength="16" placeholder="닉네임 (미입력 시 '익명')"
-                   class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/70 transition" />
-          </div>
+      <form class="board-form" id="postForm">
+        <div class="form-row">
+          <select id="postCategory">
+            <option value="현실팩폭">현실팩폭</option>
+            <option value="돈·투자">돈·투자</option>
+            <option value="사업·부업">사업·부업</option>
+            <option value="고민·잡담">고민·잡담</option>
+          </select>
+          <input type="text" id="postNickname" maxlength="20" placeholder="닉네임 (비우면 익명)" />
         </div>
-
-        <div>
-          <label for="postMessage" class="sr-only">내용</label>
-          <textarea id="postMessage" rows="3" maxlength="300" required
-                    placeholder="지금 가장 뼈 맞았던 말이나 현실 고민 한 줄..."
-                    class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-amber-500/70 transition resize-none"></textarea>
-        </div>
-
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs text-zinc-500">※ 브라우저 로컬 저장소(localStorage)에 즉시 반영됩니다.</span>
-          <button type="submit"
-                  class="shrink-0 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-bold text-sm transition">
-            올리기
-          </button>
-        </div>
+        <textarea id="postMessage" maxlength="500" placeholder="오늘 겪은 현실 팩폭, 돈/사업 고민, 나만의 한 줄을 남겨보세요." required></textarea>
+        <button type="submit" class="btn-submit" id="submitBtn">익명으로 등록하기</button>
       </form>
 
-      <!-- Community Posts Feed -->
-      <div id="postsFeed" class="space-y-3">
-        <!-- Populated via JS -->
+      <div class="post-list" id="postList">
+        <div class="empty">실시간 글을 불러오는 중...</div>
       </div>
     </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-borderline bg-surface/60">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500">
-      <div>
-        <p class="text-zinc-300 font-semibold">거인들의 냉정한 한 줄</p>
-        <p class="mt-1">서버비 0원으로 제작된 단일 HTML MVP 프로토타입입니다.</p>
-      </div>
-      <p>© 2026 거인들의 냉정한 한 줄. All rights reserved.</p>
+  <!-- 하단 고정 수익화 배너 (나중에 쿠팡/제휴/애드센스 링크로 교체) -->
+  <div class="sticky-ad">
+    <div class="sticky-ad-inner">
+      <div><span class="ad-badge">AD</span> 게으름 치료제 — 오늘 미루는 일 1개만 끝내는 루틴 노트</div>
+      <a href="#board" class="ad-btn">보러가기</a>
     </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-100 text-zinc-950 text-xs sm:text-sm font-semibold shadow-2xl whitespace-nowrap">
-    복사되었습니다.
   </div>
 
+  <!-- Supabase 공식 라이브러리 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // ==============================
-    // 1. 초기 데이터 (명언 아카이브)
-    // ==============================
-    const CATEGORIES = ['전체', '돈·투자', '사업·집념', '멘탈·현실팩폭', '인간관계'];
+    // ✅ Supabase 연동 설정
+    const SUPABASE_URL = "https://vqqezfxnpqzeabolfqbl.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_0FaxZwsQR3yocjz2cVywoA_Tc3mx66T";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const QUOTES_DATA = [
+    // 명언 데이터 (원하는 대로 계속 추가 가능)
+    const quotes = [
       {
-        id: 'q1',
-        category: '사업·집념',
-        author: '일론 머스크',
-        role: 'Tesla · SpaceX CEO',
-        quote: '“어떤 일이 충분히 중요하다면, 확률이 당신에게 불리하더라도 그냥 해야 한다.”',
-        interpretation: '될 것 같은 안전한 길만 고르면 평생 남의 하청이나 구경꾼으로 끝난다.',
-        youtubeQuery: '일론 머스크 동기부여 집념 연설',
-        defaultLikes: 142
+        category: "사업·집념",
+        tagClass: "tag-biz",
+        author: "일론 머스크",
+        role: "Tesla · SpaceX CEO",
+        text: "“어떤 일이 충분히 중요하다면, 확률이 당신에게 불리하더라도 그냥 해야 한다.”",
+        explain: "될 것 같은 안전한 길만 고르면 평생 남의 하청이나 구경꾼으로 끝난다.",
+        youtube: "https://www.youtube.com/results?search_query=일론+머스크+동기부여+쇼츠"
       },
       {
-        id: 'q2',
-        category: '돈·투자',
-        author: '워렌 버핏',
-        role: 'Berkshire Hathaway 회장',
-        quote: '“잠자는 동안에도 돈이 들어오는 구조를 만들지 못하면, 당신은 죽을 때까지 일해야 한다.”',
-        interpretation: '몸으로 시간 팔아 버는 돈은 월급날까지만 유효하다. 복제되는 자산과 구조를 깔아라.',
-        youtubeQuery: '워렌 버핏 복리 자산 투자 조언',
-        defaultLikes: 198
+        category: "돈·투자",
+        tagClass: "tag-money",
+        author: "워렌 버핏",
+        role: "Berkshire Hathaway 회장",
+        text: "“잠자는 동안에도 돈이 들어오는 구조를 만들지 못하면, 당신은 죽을 때까지 일해야 한다.”",
+        explain: "몸으로 시간 팔아 버는 돈은 월급날까지만 유효하다. 복제되는 자산과 구조를 깔아라.",
+        youtube: "https://www.youtube.com/results?search_query=워렌+버핏+부자+조언+쇼츠"
       },
       {
-        id: 'q3',
-        category: '돈·투자',
-        author: '앙드레 코스톨라니',
-        role: '유럽의 전설적 투자자',
-        quote: '“투자 수익은 고통의 대가로 받는 보상이다. 먼저 고통이 오고, 그다음에 돈이 온다.”',
-        interpretation: '남들 다 웃으면서 살 때 같이 들어가면, 설거지 담당은 언제나 당신 몫이다.',
-        youtubeQuery: '앙드레 코스톨라니 돈 뜨겁게 사랑하고 차갑게 다루어라',
-        defaultLikes: 95
+        category: "멘탈·현실팩폭",
+        tagClass: "tag-mental",
+        author: "데이비드 고긴스",
+        role: "전 네이비실 · 울트라마라토너",
+        text: "“아무도 너를 구하러 오지 않는다. 네 인생이 박살 난 걸 고칠 사람은 거울 속 너뿐이다.”",
+        explain: "환경 탓, 부모 탓, 타이밍 탓하는 순간 넌 네 인생의 주도권을 남한테 넘긴 거다.",
+        youtube: "https://www.youtube.com/results?search_query=데이비드+고긴스+팩폭+쇼츠"
       },
       {
-        id: 'q4',
-        category: '돈·투자',
-        author: '찰리 멍거',
-        role: 'Berkshire Hathaway 부회장',
-        quote: '“큰돈은 사고파는 데서 나오는 게 아니라, 기다리는 데서 나온다.”',
-        interpretation: '매일 차트 보며 단타 칠 시간에 본업 현금흐름을 키우고 좋은 자산을 오래 들고 있어라.',
-        youtubeQuery: '찰리 멍거 명언 기다림 투자',
-        defaultLikes: 117
-      },
-      {
-        id: 'q5',
-        category: '사업·집념',
-        author: '스티브 잡스',
-        role: 'Apple 공동 창업자',
-        quote: '“집중이란 ‘예’라고 말하는 것이 아니라, 훌륭하지만 불필요한 수백 가지 아이디어에 ‘아니오’라고 말하는 것이다.”',
-        interpretation: '이것도 저것도 다 건드리는 사람은 결국 단 하나의 결과물도 세상에 못 내놓는다.',
-        youtubeQuery: '스티브 잡스 집중력 철학 연설',
-        defaultLikes: 134
-      },
-      {
-        id: 'q6',
-        category: '멘탈·현실팩폭',
-        author: '나발 라비칸트',
-        role: 'AngelList 공동 창업자',
-        quote: '“남들의 인정에 중독되면, 당신은 평생 남들이 정해준 게임의 노예로 산다.”',
-        interpretation: '체면 차리고 눈치 보는 비용이 인생에서 가장 비싼 세금이다.',
-        youtubeQuery: '나발 라비칸트 부의 추월차선 명언',
-        defaultLikes: 163
-      },
-      {
-        id: 'q7',
-        category: '사업·집념',
-        author: '제프 베이조스',
-        role: 'Amazon 창업자',
-        quote: '“스트레스는 할 수 있는 일이 있는데 아무것도 안 할 때 생긴다.”',
-        interpretation: '머릿속으로 100번 시뮬레이션 돌려봐야 답 안 나온다. 오늘 당장 엉성한 프로토타입 하나 올려라.',
-        youtubeQuery: '제프 베이조스 스트레스 행동 원칙',
-        defaultLikes: 88
-      },
-      {
-        id: 'q8',
-        category: '인간관계',
-        author: '아르투어 쇼펜하우어',
-        role: '독일 철학자',
-        quote: '“인간은 혼자 있을 때만 온전히 자기 자신이 될 수 있다. 고독을 사랑하지 않는 자는 자유도 사랑하지 않는다.”',
-        interpretation: '외로워서 만나는 쓸데없는 모임이 당신의 시간과 통장을 동시에 갉아먹는다.',
-        youtubeQuery: '쇼펜하우어 인간관계 고독 조언',
-        defaultLikes: 121
-      },
-      {
-        id: 'q9',
-        category: '멘탈·현실팩폭',
-        author: '마르쿠스 아우렐리우스',
-        role: '로마 황제 · 스토아 철학자',
-        quote: '“당신이 통제할 수 있는 건 오직 당신의 생각과 행동뿐이다. 나머지에 감정을 낭비하지 마라.”',
-        interpretation: '시장 폭락이나 남의 말에 화내봐야 바뀌는 건 없다. 내가 고칠 수 있는 버튼 하나만 눌러라.',
-        youtubeQuery: '마르쿠스 아우렐리우스 명상록 요약',
-        defaultLikes: 109
+        category: "인간관계",
+        tagClass: "tag-rel",
+        author: "나발 라비칸트",
+        role: "엔젤리스트 공동창업자",
+        text: "“당신의 시간과 에너지를 존중하지 않는 사람과 어울리는 것만큼 비싼 낭비는 없다.”",
+        explain: "감정 쓰레기통 노릇 해주는 관계부터 정리해야 진짜 내 일에 집중할 판이 열린다.",
+        youtube: "https://www.youtube.com/results?search_query=나발+라비칸트+인간관계+조언"
       }
     ];
 
-    const DEFAULT_POSTS = [
-      {
-        id: 'p1',
-        category: '사업·집념',
-        nickname: '새벽러너',
-        timeText: '12분 전',
-        message: '결국 완벽주의가 제일 큰 적이었음. 허접해도 일단 세상에 던지고 욕먹으면서 고치는 게 맞는 듯.',
-        likes: 18
-      },
-      {
-        id: 'p2',
-        category: '돈·투자',
-        nickname: '익명',
-        timeText: '45분 전',
-        message: '찰리 멍거 말 맞다. 괜히 조급해서 사고팔다 수수료랑 멘탈만 다 갈림. 월 현금흐름부터 단단하게 만드는 중.',
-        likes: 24
-      },
-      {
-        id: 'p3',
-        category: '인간관계',
-        nickname: '대구직딩',
-        timeText: '2시간 전',
-        message: '만나고 오면 기 빨리는 모임 3개 정리했더니 주말 시간이 두 배로 늘어남. 진작 정리할 걸.',
-        likes: 31
-      },
-      {
-        id: 'p4',
-        category: '멘탈·현실팩폭',
-        nickname: '1인개발꿈나무',
-        timeText: '3시간 전',
-        message: '누구한테 잘 보이려고 사는 거 말고 내가 납득할 수 있는 결과물 하나는 꼭 완성해서 배포해보고 싶다.',
-        likes: 15
-      }
-    ];
+    let currentCat = "전체";
 
-    // ==============================
-    // 2. 로컬스토리지 상태 관리
-    // ==============================
-    const STORAGE_KEYS = {
-      quoteLikes: 'giants_quote_likes_v1',
-      quoteLikedIds: 'giants_quote_liked_ids_v1',
-      posts: 'giants_community_posts_v1',
-      postLikedIds: 'giants_post_liked_ids_v1'
-    };
-
-    function safeParse(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function safeSave(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // Ignore storage quota errors in sandboxed iframes
-      }
-    }
-
-    let currentCategory = '전체';
-    let quoteLikes = safeParse(STORAGE_KEYS.quoteLikes, {});
-    let quoteLikedIds = safeParse(STORAGE_KEYS.quoteLikedIds, []);
-    let communityPosts = safeParse(STORAGE_KEYS.posts, DEFAULT_POSTS);
-    let postLikedIds = safeParse(STORAGE_KEYS.postLikedIds, []);
-
-    // Initialize default quote like counts if absent
-    QUOTES_DATA.forEach(q => {
-      if (typeof quoteLikes[q.id] !== 'number') {
-        quoteLikes[q.id] = q.defaultLikes;
-      }
-    });
-
-    // ==============================
-    // 3. 유틸리티 함수 (복사 & 토스트)
-    // ==============================
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden', 'toast-show');
-      // Force reflow to restart animation
-      void toast.offsetWidth;
-      toast.classList.add('toast-show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2200);
-    }
-
-    function copyText(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('명언이 클립보드에 복사되었습니다.');
-      } catch (err) {
-        showToast('복사에 실패했습니다.');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function getCategoryBadgeStyle(cat) {
-      const map = {
-        '돈·투자': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25',
-        '사업·집념': 'bg-amber-500/10 text-amber-400 border-amber-500/25',
-        '멘탈·현실팩폭': 'bg-rose-500/10 text-rose-400 border-rose-500/25',
-        '인간관계': 'bg-sky-500/10 text-sky-400 border-sky-500/25',
-        '잡담': 'bg-zinc-500/10 text-zinc-300 border-zinc-500/25'
-      };
-      return map[cat] || 'bg-zinc-800 text-zinc-300 border-zinc-700';
-    }
-
-    // ==============================
-    // 4. 렌더링: 카테고리 탭
-    // ==============================
-    function renderCategoryTabs() {
-      const container = document.getElementById('categoryTabs');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat === currentCategory;
-        const baseClasses = 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition active:scale-95';
-        const stateClasses = isActive
-          ? 'bg-amber-500 text-zinc-950 border-amber-400 shadow-lg shadow-amber-500/10'
-          : 'bg-zinc-900/90 text-zinc-400 border-zinc-800 hover:text-zinc-100 hover:border-zinc-700';
-        return `<button type="button" data-cat="${cat}" class="${baseClasses} ${stateClasses}">${cat}</button>`;
-      }).join('');
-
-      container.querySelectorAll('button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentCategory = btn.dataset.cat;
-          renderCategoryTabs();
-          renderQuotes();
-        });
-      });
-    }
-
-    // ==============================
-    // 5. 렌더링: 명언 카드
-    // ==============================
     function renderQuotes() {
-      const grid = document.getElementById('quotesGrid');
-      const filtered = currentCategory === '전체'
-        ? QUOTES_DATA
-        : QUOTES_DATA.filter(q => q.category === currentCategory);
-
-      grid.innerHTML = filtered.map(q => {
-        const isLiked = quoteLikedIds.includes(q.id);
-        const likeCount = quoteLikes[q.id] ?? q.defaultLikes;
-        const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(q.youtubeQuery)}`;
-        const badgeStyle = getCategoryBadgeStyle(q.category);
-
-        return `
-          <article class="quote-card flex flex-col justify-between rounded-2xl bg-card border border-borderline p-5 sm:p-6 gap-5">
-            <div class="space-y-4">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeStyle}">
-                      ${q.category}
-                    </span>
-                  </div>
-                  <div class="mt-2.5">
-                    <p class="text-sm font-bold text-white">${q.author}</p>
-                    <p class="text-[11px] text-zinc-500">${q.role}</p>
-                  </div>
-                </div>
-              </div>
-
-              <blockquote class="text-lg sm:text-[19px] font-bold text-zinc-100 leading-snug tracking-tight">
-                ${q.quote}
-              </blockquote>
-
-              <div class="rounded-xl bg-zinc-900/80 border border-zinc-800/80 px-3.5 py-3">
-                <p class="text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
-                  <span class="font-bold text-amber-400 mr-1.5">1줄 해석:</span>${q.interpretation}
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-zinc-800/70">
-              <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-900 hover:bg-red-500/15 border border-zinc-800 hover:border-red-500/40 text-xs font-semibold text-zinc-200 hover:text-red-300 transition">
-                <svg class="w-4 h-4 text-red-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a2.997 2.997 0 00-2.11-2.12C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.388.521a2.997 2.997 0 00-2.11 2.12C0 8.07 0 12 0 12s0 3.93.502 5.814a2.997 2.997 0 002.11 2.12c1.883.521 9.388.521 9.388.521s7.505 0 9.388-.521a2.997 2.997 0 002.11-2.12C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-                <span>관련 유튜브 보기</span>
-              </a>
-
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-like-id="${q.id}"
-                        class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border text-xs font-semibold transition active:scale-95 ${
-                          isLiked
-                            ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                            : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-                        }">
-                  <span>내 얘기 같음</span>
-                  <span class="tabular-nums font-bold">${likeCount}</span>
-                </button>
-
-                <button type="button" data-copy-id="${q.id}" aria-label="명언 복사"
-                        class="inline-flex items-center justify-center px-2.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-400 hover:text-zinc-100 transition active:scale-95">
-                  복사
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      // Attach Like Handlers
-      grid.querySelectorAll('[data-like-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.likeId;
-          const idx = quoteLikedIds.indexOf(id);
-          if (idx === -1) {
-            quoteLikedIds.push(id);
-            quoteLikes[id] = (quoteLikes[id] || 0) + 1;
-          } else {
-            quoteLikedIds.splice(idx, 1);
-            quoteLikes[id] = Math.max(0, (quoteLikes[id] || 1) - 1);
-          }
-          safeSave(STORAGE_KEYS.quoteLikedIds, quoteLikedIds);
-          safeSave(STORAGE_KEYS.quoteLikes, quoteLikes);
-          renderQuotes();
-        });
-      });
-
-      // Attach Copy Handlers
-      grid.querySelectorAll('[data-copy-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const q = QUOTES_DATA.find(item => item.id === btn.dataset.copyId);
-          if (q) {
-            copyText(`${q.quote} — ${q.author}`);
-          }
-        });
-      });
-    }
-
-    // ==============================
-    // 6. 렌더링: 익명 한 줄 게시판
-    // ==============================
-    function renderPosts() {
-      const feed = document.getElementById('postsFeed');
-      const countBadge = document.getElementById('postCountBadge');
-      countBadge.textContent = `총 ${communityPosts.length}개`;
-
-      feed.innerHTML = communityPosts.map(post => {
-        const isLiked = postLikedIds.includes(post.id);
-        const badgeStyle = getCategoryBadgeStyle(post.category);
-
-        return `
-          <div class="rounded-2xl bg-card border border-borderline p-4 sm:p-5 flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${badgeStyle}">
-                  ${escapeHtml(post.category)}
-                </span>
-                <span class="text-xs font-bold text-zinc-200 truncate">${escapeHtml(post.nickname)}</span>
-                <span class="text-[11px] text-zinc-500 shrink-0">${escapeHtml(post.timeText)}</span>
-              </div>
-              <button type="button" data-post-like="${post.id}"
-                      class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-semibold transition active:scale-95 ${
-                        isLiked
-                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                          : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-                      }">
-                <span>공감</span>
-                <span class="tabular-nums font-bold">${post.likes}</span>
-              </button>
-            </div>
-            <p class="text-sm text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(post.message)}</p>
+      const grid = document.getElementById("quoteGrid");
+      const filtered = currentCat === "전체" ? quotes : quotes.filter(q => q.category === currentCat);
+      grid.innerHTML = filtered.map((q, idx) => `
+        <article class="card">
+          <div>
+            <span class="tag ${q.tagClass}">${q.category}</span>
+            <div class="author">${q.author}</div>
+            <div class="role">${q.role}</div>
+            <div class="quote">${q.text}</div>
+            <div class="explain"><b>1줄 해석:</b> ${q.explain}</div>
           </div>
-        `;
-      }).join('');
+          <div class="card-actions">
+            <a href="${q.youtube}" target="_blank" rel="noopener" class="btn-sm btn-yt">▶ 관련 유튜브 보기</a>
+            <button class="btn-sm" onclick="copyQuote(${idx})">복사</button>
+          </div>
+        </article>
+      `).join("");
+    }
 
-      feed.querySelectorAll('[data-post-like]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.postLike;
-          const post = communityPosts.find(p => p.id === id);
-          if (!post) return;
-
-          const idx = postLikedIds.indexOf(id);
-          if (idx === -1) {
-            postLikedIds.push(id);
-            post.likes += 1;
-          } else {
-            postLikedIds.splice(idx, 1);
-            post.likes = Math.max(0, post.likes - 1);
-          }
-          safeSave(STORAGE_KEYS.postLikedIds, postLikedIds);
-          safeSave(STORAGE_KEYS.posts, communityPosts);
-          renderPosts();
-        });
+    function copyQuote(idx) {
+      const filtered = currentCat === "전체" ? quotes : quotes.filter(q => q.category === currentCat);
+      const q = filtered[idx];
+      navigator.clipboard.writeText(`${q.text}\n- ${q.author}`).then(() => {
+        alert("명언이 복사되었습니다!");
       });
     }
 
-    // Handle Community Form Submission
-    document.getElementById('communityForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const cat = document.getElementById('postCategory').value;
-      const nickRaw = document.getElementById('postNickname').value.trim();
-      const msgRaw = document.getElementById('postMessage').value.trim();
-
-      if (!msgRaw) return;
-
-      const newPost = {
-        id: 'p_' + Date.now(),
-        category: cat,
-        nickname: nickRaw || '익명',
-        timeText: '방금 전',
-        message: msgRaw,
-        likes: 0
-      };
-
-      communityPosts.unshift(newPost);
-      safeSave(STORAGE_KEYS.posts, communityPosts);
-      document.getElementById('postMessage').value = '';
-      renderPosts();
-      showToast('게시판에 한 줄이 등록되었습니다.');
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab")) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCat = e.target.dataset.cat;
+      renderQuotes();
     });
 
-    // Initial Render
-    renderCategoryTabs();
+    // XSS 방지용 이스케이프
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // 시간 표시 포맷
+    function formatTime(iso) {
+      const d = new Date(iso);
+      const diff = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (diff < 60) return "방금 전";
+      if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}시간 전`;
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    // 실시간 게시글 불러오기
+    async function loadPosts() {
+      const listEl = document.getElementById("postList");
+      const { data, error } = await db
+        .from("posts")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (error) {
+        listEl.innerHTML = `<div class="empty">게시글을 불러오지 못했습니다. (${escapeHtml(error.message)})</div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<div class="empty">아직 글이 없습니다. 첫 번째 한 줄을 남겨보세요!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(p => `
+        <div class="post-item">
+          <div class="post-meta">
+            <div class="post-meta-left">
+              <span class="post-cat">${escapeHtml(p.category)}</span>
+              <span class="post-nick">${escapeHtml(p.nickname || "익명")}</span>
+            </div>
+            <span>${formatTime(p.created_at)}</span>
+          </div>
+          <div class="post-msg">${escapeHtml(p.message)}</div>
+          <button class="post-like" onclick="likePost(${p.id}, ${p.likes || 0})">
+            👍 공감 ${p.likes || 0}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // 게시글 등록
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const category = document.getElementById("postCategory").value;
+      const nickname = document.getElementById("postNickname").value.trim() || "익명";
+      const message = document.getElementById("postMessage").value.trim();
+
+      if (!message) return;
+
+      btn.disabled = true;
+      btn.textContent = "등록 중...";
+
+      const { error } = await db.from("posts").insert([{ category, nickname, message }]);
+
+      btn.disabled = false;
+      btn.textContent = "익명으로 등록하기";
+
+      if (error) {
+        alert("등록 실패: " + error.message);
+        return;
+      }
+
+      document.getElementById("postMessage").value = "";
+      loadPosts();
+    });
+
+    // 공감 누르기
+    async function likePost(id, currentLikes) {
+      const { error } = await db
+        .from("posts")
+        .update({ likes: currentLikes + 1 })
+        .eq("id", id);
+      if (!error) loadPosts();
+    }
+
+    // 초기 실행
     renderQuotes();
-    renderPosts();
+    loadPosts();
   </script>
 </body>
 </html>
