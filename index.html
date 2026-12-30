@@ -276,24 +276,17 @@
 
 async function likePost(id, currentLikes) {
   const key = "liked_" + id;
-  const alreadyLiked = localStorage.getItem(key) === "1";
-
-  const nextLikes = alreadyLiked
-    ? Math.max(0, currentLikes - 1)
-    : currentLikes + 1;
+  if (localStorage.getItem(key)) {
+    alert("이미 공감한 글이야.");
+    return;
+  }
 
   const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?id=eq.${id}`, {
-    method: "PATCH",
-    headers: sbHeaders,
-    body: JSON.stringify({ likes: nextLikes })
+    method: "PATCH", headers: sbHeaders,
+    body: JSON.stringify({ likes: currentLikes + 1 })
   });
-
   if (res.ok) {
-    if (alreadyLiked) {
-      localStorage.removeItem(key);
-    } else {
-      localStorage.setItem(key, "1");
-    }
+    localStorage.setItem(key, "1");
     loadPosts();
   }
 }
