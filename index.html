@@ -274,13 +274,22 @@
       loadPosts();
     });
 
-    async function likePost(id, currentLikes) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?id=eq.${id}`, {
-        method: "PATCH", headers: sbHeaders,
-        body: JSON.stringify({ likes: currentLikes + 1 })
-      });
-      if (res.ok) loadPosts();
-    }
+ async function likePost(id, currentLikes) {
+  const key = "liked_" + id;
+  if (localStorage.getItem(key)) {
+    alert("이미 공감한 글이야.");
+    return;
+  }
+
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/posts?id=eq.${id}`, {
+    method: "PATCH", headers: sbHeaders,
+    body: JSON.stringify({ likes: currentLikes + 1 })
+  });
+  if (res.ok) {
+    localStorage.setItem(key, "1");
+    loadPosts();
+  }
+}
 
     renderQuotes();
     loadPosts();
